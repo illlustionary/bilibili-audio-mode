@@ -17,3 +17,41 @@
   z-index: 9999;
   box-shadow: 0 4px 8px rgba(0,0,0,0.3);
 }
+
+.bili-audio-btn.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.bili-audio-btn.is-busy {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.bili-audio-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+.bili-audio-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translate(-50%, 10px);
+  max-width: 80vw;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.bili-audio-toast--show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
