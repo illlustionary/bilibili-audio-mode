@@ -28,7 +28,7 @@ stages:
           - 'if [ ! -x "$HOME/.local/node20/bin/node" ]; then mkdir -p "$HOME/.local/node20" && wget -q "https://registry.npmmirror.com/-/binary/node/v20.19.0/node-v20.19.0-linux-x64.tar.gz" -O /tmp/node.tar.gz && tar -xzf /tmp/node.tar.gz -C "$HOME/.local/node20" --strip-components=1; fi'
           - 'export PATH="$HOME/.local/node20/bin:$PATH" && node -v && npm -v'
           - 'export PATH="$HOME/.local/node20/bin:$PATH" && npm ci --no-audit --no-fund'
-          - 'export PATH="$HOME/.local/node20/bin:$PATH" && npm run build'
+          - 'export PATH="$HOME/.local/node20/bin:$PATH" && BUILD_NUMBER="${GITEE_PIPELINE_BUILD_NUMBER}" npm run build'
           - '# 产物有变化才回推，避免无意义的空提交'
           - 'git config user.name "gitee-go"'
           - 'git config user.email "13063369+neko_nya@user.noreply.gitee.com"'

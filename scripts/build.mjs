@@ -11,10 +11,19 @@ const watch = process.argv.includes('--watch')
 const metaSource = readFileSync(resolve(root, 'src', 'usermeta.js'), 'utf-8')
 const firstTick = metaSource.indexOf('`')
 const lastTick = metaSource.lastIndexOf('`')
-const meta =
+const baseMeta =
   firstTick === -1 || lastTick <= firstTick
     ? ''
     : metaSource.slice(firstTick + 1, lastTick).trim()
+
+// CI 构建时在版本号后追加构建号，保证每次产物版本都递增，用户无需手动改版本；
+// 本地构建不设置 BUILD_NUMBER，保持源码里的版本号原样
+const buildNumber = (process.env.BUILD_NUMBER || '').replace(/[^\w.-]/g, '')
+const meta = buildNumber
+  ? baseMeta.replace(/^(\/\/ @version\s+)(\S+)$/m, (_, prefix, version) => `${prefix}${version}.${buildNumber}`)
+  : baseMeta
+
+console.log(`[build] version -> ${(meta.match(/^\/\/ @version\s+(\S+)$/m) || [])[1] || 'unknown'}`)
 
 const config = {
   entryPoints: [resolve(root, 'src', 'index.js')],
