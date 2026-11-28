@@ -21,7 +21,7 @@
 1. 安装用户脚本管理器：[ScriptCat](https://scriptcat.org/) 或 Tampermonkey
 2. 打开安装地址：
 
-   <https://gitee.com/neko_nya/bilibili-audio-mode-script/raw/master/dist/script.user.js>
+   <https://raw.githubusercontent.com/illlustionary/bilibili-audio-mode/master/dist/script.user.js>
 
 3. 在管理器中确认安装
 
@@ -85,7 +85,7 @@
 可能是接口风控或网络问题，刷新页面重试；仍然失败请带上浏览器控制台日志提 Issue。
 
 **自动更新没反应？**
-脚本版本号由 CI 自动递增（`主版本.次版本.修订号.构建号`），确认管理器开启了自动更新，并且能访问 Gitee raw 地址。
+脚本版本号由 CI 自动递增（`主版本.次版本.修订号.构建号`），确认管理器开启了自动更新，并且能访问 GitHub raw 地址。
 
 ## 开发
 
@@ -114,22 +114,22 @@ src/
   usermeta.js   用户脚本元数据
 scripts/
   build.mjs     esbuild 打包脚本
-.workflow/
-  build-userscript.yml   Gitee Go 流水线
+.github/workflows/
+  build-userscript.yml   GitHub Actions 流水线
 dist/
   script.user.js         构建产物（由 CI 自动回推）
 ```
 
 ### 自动构建
 
-推送到 `master` 后，Gitee Go 会：
+推送到 `master` 后，GitHub Actions 会：
 
-1. 安装 Node 20（Gitee Go 内置版本过低，esbuild 需要 ≥ 18）
-2. `npm ci && npm run build`
-3. 用 `BUILD_NUMBER` 生成 `@version`
+1. 安装 Node 24 并缓存 npm 依赖
+2. `npm ci`
+3. `npm run build`，用 `github.run_number` 生成 `@version`
 4. 产物有变化时自动提交回 `master`（提交信息带 `[skip ci]`，不会循环触发）
 
-流水线需要仓库的通用变量 `REPO_PUSH_TOKEN`（Gitee 私人令牌，勾选 `projects` 权限），并在流水线中关联。
+流水线使用仓库自带的 `GITHUB_TOKEN`，只需在 workflow 里声明 `permissions: contents: write`，不需要额外配置令牌。
 
 ## 贡献
 
